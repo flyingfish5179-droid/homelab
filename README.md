@@ -130,7 +130,7 @@ tasks/T0042-zabbix-rebuild.md
   └─ やりたいこと: → docs/procedure/build/2027-11-05-zabbix-rebuild.md
 
 docs/procedure/build/2027-11-05-zabbix-rebuild.md
-  └─ 冒頭: 「元タスク: T0002, T0010, T0015 / 実施タスク: T0042」
+  └─ 冒頭: 「元タスク: T0004, T0010, T0015 / 実施タスク: T0042」
 ```
 
 ### 関連タスクの記録（構築手順を作れるようにするため）
@@ -142,7 +142,7 @@ docs/procedure/build/2027-11-05-zabbix-rebuild.md
 - ホスト: LXC 102（→ inventory）
 - バージョン: 7.0
 - 監視対象: Webシステム（→ web-app.md）, 共有DB（→ shared-db.md）
-- 関連タスク: T0002（構築）, T0010（ポート変更）, T0015（監視追加）, T0042（再構築）
+- 関連タスク: T0004（構築）, T0010（ポート変更）, T0015（監視追加）, T0042（再構築）
 ```
 
 docs（最終的にどうなっているべきか）と関連タスク（どうやったか）を合わせれば、構築手順を作れる。
@@ -176,8 +176,8 @@ homelab/                          ← /Users/alien/Documents/projects/homelab/
 │   └── ...
 └── tasks/                        ← 履歴と計画（追記）
     ├── _template.md
-    ├── T0001-proxmox-install.md
-    ├── T0002-zabbix-build.md
+    ├── T0001-repo-setup.md
+    ├── T0002-proxmox-install.md
     └── ...
 ```
 
@@ -194,7 +194,7 @@ grep -l "^状態: 進行中" tasks/T*.md   # 進行中のタスクだけ
 
 ### 命名
 
-`tasks/T<4桁の連番>-<内容>.md`（例：`T0002-zabbix-build.md`）
+`tasks/T<4桁の連番>-<内容>.md`（例：`T0004-zabbix-build.md`）
 
 ### 対象
 
@@ -204,6 +204,8 @@ homelab に加える変更は、すべてタスクにする。環境の変更だ
 - `CLAUDE.md` やテンプレートの修正
 - 急いでサーバーを直したとき（先に直し、後からタスクを作ってログを書く）
 
+タスクの作業に伴うドキュメントの修正（README.md、CLAUDE.md、docs、テンプレートなど）は、別のタスクにせず、そのタスクの中でまとめて行う。修正したことはそのタスクのログに書き、コミットにも同じタスク番号を付ける。
+
 ### 大きさ
 
 - 数時間〜数日で終わる大きさに分ける。大きすぎると「進行中」のまま放置される。
@@ -212,7 +214,7 @@ homelab に加える変更は、すべてタスクにする。環境の変更だ
 ### テンプレート
 
 ```markdown
-# T0002 Zabbixを立てる
+# T0004 Zabbixを立てる
 
 状態: 予定
 
@@ -296,12 +298,12 @@ homelab に加える変更は、すべてタスクにする。環境の変更だ
 
 次の作業も、それぞれ1つのタスクとして記録する。
 
-1. `/Users/alien/Documents/projects/homelab/` を作って Git で管理し、バックアップ先として GitHub の非公開リポジトリを用意する。上の構成でひな形を作る（CLAUDE.md、テンプレート、docs の骨組み）。
-2. 既存の `un150p-proxmox` の内容を振り分ける。
+1. `T0001-repo-setup`：`/Users/alien/Documents/projects/homelab/` を作って Git で管理し、バックアップ先として GitHub の非公開リポジトリを用意する。上の構成でひな形を作る（CLAUDE.md、テンプレート、docs の骨組み）。
+2. `T0002-proxmox-install`：既存の `un150p-proxmox` の内容を振り分ける。
    - 構成情報 → `docs/`（hardware / network / inventory / services/proxmox）
-   - インストールの経緯とトラブル → `tasks/T0001-proxmox-install.md`（完了）
+   - インストールの経緯とトラブル → `tasks/T0002-proxmox-install.md`（完了）
    - VMID と IP の付け方のルールを決め、`inventory.md` に書く。
-3. バックアップの保存先を決めて設定し、取得とリストアの手順を `docs/procedure/ops/backup-restore.md` に書く。
+3. `T0003`：バックアップの保存先を決めて設定し、取得とリストアの手順を `docs/procedure/ops/backup-restore.md` に書く。
 
 ---
 

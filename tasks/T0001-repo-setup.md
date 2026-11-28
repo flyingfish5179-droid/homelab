@@ -22,7 +22,14 @@
   - 原因：Mac に GitHub の認証情報がなく、gh も SSH 鍵もなかった
   - 対応：ユーザーが gh をインストールし、`gh auth login` と `gh auth setup-git` を実行
 - 再度 push して成功（main → origin/main）
+- `tasks/T0001-repo-setup.md`（このファイル）を追加して push
+- README.md の番号をメモの番号の振り方に合わせて修正
+  - 5章の構成例：`T0001-repo-setup.md` / `T0002-proxmox-install.md` に変更
+  - 4章・6章の Zabbix 構築の例：T0002 を T0004 に変更（T0002 の Proxmox と重ならないように）
+  - 10章：各項目にタスク番号（T0001 / T0002 / T0003）を付け、インストールの記録先を `T0002-proxmox-install.md` に変更
+- ルールを追記（ユーザーの指示）：タスクに伴うドキュメントの修正は、別タスクにせずそのタスクの中でまとめて行う
+  - README.md 6章「対象」と CLAUDE.md「原則」に追加
 
 ## 結果
-- docs反映: あり（`docs/inventory.md` を作成。VMID と IP の付け方は T0002 で決める）
+- docs反映: あり（`docs/inventory.md` を作成。VMID と IP の付け方は T0002 で決める。README.md と CLAUDE.md のタスク番号とルールを修正）
 - 関連ファイル・関連タスク: T0002（Proxmox インストールの記録と docs への振り分け）
