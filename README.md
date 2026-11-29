@@ -43,7 +43,7 @@
 | 中身 | 構成、IP / VM一覧、ネットワーク、設計方針 | 目的、タスク（手順・判断理由・起きた問題）、結果（実施状況） |
 | 答える問い | 「今どうなっているか」 | 「どこまでやったか」「なぜこうしたか」 |
 
-- 例外として、`docs/procedure/build/` は再構築の記録なので、上書きせずに追加していく（→ 4章）。
+- 例外として、`docs/procedure/build/` は構築と再構築の記録なので、上書きせずに追加していく（→ 4章）。
 
 ### 「なぜこうしたか」の置き場所
 
@@ -105,16 +105,17 @@ docs はタスクの結果としてだけ変更する。コミットメッセー
 
 | | 構築手順（build） | 運用手順（ops） |
 |---|---|---|
-| 目的 | 環境が壊れたときに作り直す | 普段の運用 |
+| 目的 | 初回の構築の記録と、環境が壊れたときに作り直す | 普段の運用 |
 | 使う頻度 | まれ | 日常的 |
-| 正本 | **docs と task**（rebuild ファイルは記録） | **手順書そのもの** |
-| 更新 | 最初は空。再構築のたびに日付を付けて追加し、再構築が終わった後は書き換えない | 運用が変わったら随時更新する |
+| 正本 | **docs と task**（setup / rebuild ファイルは記録） | **手順書そのもの** |
+| 更新 | 初回の構築と再構築のたびに日付を付けて追加し、構築が終わった後は書き換えない | 運用が変わったら随時更新する |
 | 例 | Zabbix を一から作り直す | バックアップ取得とリストア、Proxmox の更新、VM の起動・停止 |
 
 - **バックアップからのリストアは運用手順（ops）** として扱う。
 - 構築手順（build）は「バックアップでも戻せないとき」の最後の手段とする。
 - 検証目的の環境なので、構築手順を前もって作っておくことはしない。二重管理を避けるため、必要になったときに docs と task から作る。
 - rebuild ファイルは「いつ、どの手順で作り直したか」の記録として残す。
+- 初回の構築の手順書も `build/` に置き、`YYYY-MM-DD-<対象>-setup.md` という名前にする（例：`2026-11-29-proxmox-un150p-setup.md`）。実際に作業した手順の記録として残し、構築が終わった後は書き換えない。前もって作っておく手順書ではない。
 - Proxmox ホストが壊れたときも、構築手順を作って作り直す。ホストの設定（`/etc/pve`、ネットワーク設定など）は VM / LXC のバックアップ（vzdump）に含まれないため。VM / LXC は、ホストを作り直した後にバックアップからリストアする。
 
 ### 再構築の流れ
@@ -166,7 +167,7 @@ homelab/                          ← /Users/alien/Documents/projects/homelab/
 │   │   ├── web-app.md
 │   │   └── ...
 │   └── procedure/
-│       ├── build/                ← 最初は空（.gitkeep）。再構築のたびに追加し、記録として残す
+│       ├── build/                ← 構築の記録（初回は -setup.md、再構築は -rebuild.md）。追加し、記録として残す
 │       └── ops/                  ← 運用手順。随時更新
 │           ├── backup-restore.md
 │           └── proxmox-update.md
@@ -177,7 +178,7 @@ homelab/                          ← /Users/alien/Documents/projects/homelab/
 └── tasks/                        ← 計画と実施の記録
     ├── _template.md
     ├── T0001-repo-setup.md
-    ├── T0002-proxmox-install.md
+    ├── T0002-proxmox-setup.md
     └── ...
 ```
 
@@ -315,9 +316,8 @@ homelab に加える変更は、すべてタスクにする。環境の変更だ
 次の作業も、それぞれ1つのタスクとして記録する。
 
 1. `T0001-repo-setup`：`/Users/alien/Documents/projects/homelab/` を作って Git で管理し、バックアップ先として GitHub の非公開リポジトリを用意する。上の構成でひな形を作る（CLAUDE.md、テンプレート、docs の骨組み）。
-2. `T0002-proxmox-install`：既存の `un150p-proxmox` の内容を振り分ける。
-   - 構成情報 → `docs/`（hardware / network / inventory / services/proxmox）
-   - インストールの経緯とトラブル → `tasks/T0002-proxmox-install.md`（完了）
+2. `T0002-proxmox-setup`：`docs/procedure/build/2026-11-29-proxmox-un150p-setup.md` に従って Proxmox をセットアップし、docs を書く。
+   - 構成情報 → `docs/`（overview / hardware / network / inventory / services/proxmox）
    - VMID と IP の付け方のルールを決め、`inventory.md` に書く。
 3. `T0003`：バックアップの保存先を決めて設定し、取得とリストアの手順を `docs/procedure/ops/backup-restore.md` に書く。
 
@@ -330,4 +330,3 @@ projects 全体に関わる未決事項（認証情報の管理など）は `pro
 | 項目 | 決めるとき |
 |---|---|
 | バックアップの保存先の媒体 | 10章 3 のタスク |
-| VMID と IP の具体的な範囲 | 10章 2 のタスク |
