@@ -7,10 +7,10 @@
    │
    └─ zoo（MINISFORUM UN150P / Proxmox VE / 192.168.11.48）
         └─ vmbr0
-             └─ VM / LXC：まだない
+             └─ LXC 100 panda（192.168.11.54）
 ```
 
 - ホストの一覧：inventory.md
 - ネットワーク：network.md
 - ハードウェア：hardware.md
-- システム：services/（proxmox.md）
+- システム：services/（proxmox.md、panda.md）

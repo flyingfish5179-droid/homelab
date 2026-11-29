@@ -16,8 +16,9 @@
 | IP | MAC アドレス | ホスト |
 |---|---|---|
 | `192.168.11.48` | `84:47:09:5F:0D:C8` | zoo の `nic0`（→ inventory.md） |
+| `192.168.11.54` | `BC:24:11:FE:69:DC` | panda（LXC 100）の `eth0`（→ inventory.md） |
 
-- 予約は今はこの1件だけ。VM / LXC を作って予約したら、この表と inventory.md に追加する。
+- VM / LXC を作って予約したら、この表と inventory.md に追加する。
 
 - ルーターの DNS には名前を登録していないので、`zoo.home.arpa` などの名前では接続できない。IP で接続する。
 

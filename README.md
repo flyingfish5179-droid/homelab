@@ -319,7 +319,7 @@ homelab に加える変更は、すべてタスクにする。環境の変更だ
 2. `T0002-proxmox-setup`：`docs/procedure/build/2026-11-29-proxmox-un150p-setup.md` に従って Proxmox をセットアップし、docs を書く。
    - 構成情報 → `docs/`（overview / hardware / network / inventory / services/proxmox）
    - VMID と IP の付け方のルールを決め、`inventory.md` に書く。
-3. `T0003`：バックアップの保存先を決めて設定し、取得とリストアの手順を `docs/procedure/ops/backup-restore.md` に書く。
+3. `T0004`：バックアップの保存先を決めて設定し、取得とリストアの手順を `docs/procedure/ops/backup-restore.md` に書く。
 
 ---
 
