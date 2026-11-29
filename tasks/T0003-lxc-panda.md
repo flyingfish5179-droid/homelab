@@ -137,6 +137,7 @@ spec.md 2.1 の値を使う。homelab のルールと違うところは、次の
   - 待受：`0.0.0.0:8080`（panda のアプリ。構築は panda 側で行う）
   - 仕様：`/Users/alien/Documents/projects/panda/docs/spec.md`（2.1、12.3）
   - 関連タスク：T0003（LXC の作成）
+  - ログイン方法：Mac から `ssh -i ~/.ssh/id_ed25519_panda root@192.168.11.54`。SSH が使えないときは zoo の Shell で `pct enter 100`、または Web 管理画面の Console（ユーザーの指示で、完了後に追加）
 - `docs/overview.md`：構成図の `vmbr0` の下に `LXC 100 panda` を追加する。
 
 ### 8. README を合わせる
