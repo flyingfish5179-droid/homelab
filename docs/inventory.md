@@ -14,4 +14,4 @@
 | VMID | 種別 | ホスト名 | IP | スペック | 用途 | Claude の操作 |
 |---|---|---|---|---|---|---|
 | - | 物理 | zoo | 192.168.11.48 | Intel N150（4コア）/ メモリ 16GB / NVMe 512GB（→ hardware.md） | Proxmox VE ホスト（→ services/proxmox.md） | 不可 |
-| 100 | LXC | panda | 192.168.11.54 | 2コア / メモリ 4GB ＋ スワップ 1GB / ディスク 32GB | panda（→ services/panda.md） | 不可 |
+| 100 | LXC | panda | 192.168.11.54 | 2コア / メモリ 4GB ＋ スワップ 1GB / ディスク 32GB | panda（→ services/panda.md） | 可（→ T0005） |

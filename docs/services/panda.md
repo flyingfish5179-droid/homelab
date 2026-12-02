@@ -15,7 +15,7 @@
 - ディレクトリ：`/opt/panda`、`/etc/panda`、`/var/lib/panda` を、panda の spec.md 3.5・12.4 の所有者と権限で作ってある。ソースの同期先は `/home/admin/src/panda`
 - 待受：`0.0.0.0:8080`（panda のアプリ。アプリの構築は panda 側で行う）
 - 仕様：`/Users/alien/Documents/projects/panda/docs/spec.md`（2.1、3.5、12.3、12.4）
-- 関連タスク：T0003（LXC の作成）、T0004（LXC の中の設定）
+- 関連タスク：T0003（LXC の作成）、T0004（LXC の中の設定）、T0005（Claude の SSH 操作の許可）
 
 ## ログイン方法
 
